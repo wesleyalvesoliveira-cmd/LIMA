@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Configurações Gerais e Variáveis de Cor (Leveza, Natureza e Confiança)
+   ========================================================================== */
+:root {
+    --cor-fundo: #f4f9fc;           /* Azul glacial muito leve (ar fresco/leveza) */
+    --cor-superficie: #ffffff;      /* Branco puro para cartões e tabelas */
+    --cor-azul-claro: #d9edf7;      /* Azul céu suave para bordas e destaques */
+    --cor-azul-medio: #2b8cbe;      /* Azul oceano/natureza para botões e títulos secundários */
+    --cor-azul-escuro: #084081;     /* Azul marinho profundo para confiança e autoridade */
+    --cor-preto: #111827;           /* Preto carvão suave para máxima legibilidade */
+    --cor-texto-suave: #4b5563;     /* Cinza escuro azulado para textos de apoio */
+    --sombra-suave: 0 4px 15px rgba(8, 64, 129, 0.08);
+    --raio-borda: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-preto);
+    line-height: 1.6;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* ==========================================================================
+   Tipografia e Hierarquia de Títulos
+   ========================================================================== */
+h1 {
+    color: var(--cor-azul-escuro);
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+/* Segundo H1 da página (Comparativo) ganha espaçamento superior generoso */
+body > h1:not(:first-of-type) {
+    margin-top: 48px;
+    font-size: 1.75rem;
+}
+
+h2 {
+    color: var(--cor-azul-medio);
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+h4 {
+    color: var(--cor-azul-escuro);
+    font-size: 1.15rem;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+p {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   Divisores (HR)
+   ========================================================================== */
+hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--cor-azul-medio), transparent);
+    margin: 40px 0;
+    opacity: 0.4;
+}
+
+/* ==========================================================================
+   Galeria de Produtos
+   ========================================================================== */
+.galeria {
+    background-color: var(--cor-superficie);
+    border-radius: var(--raio-borda);
+    padding: 24px 16px;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--cor-azul-claro);
+    margin-bottom: 32px;
+}
+
+.galeria table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+.galeria td {
+    padding: 16px;
+    vertical-align: top;
+    width: 33.33%;
+    transition: transform 0.25s ease;
+}
+
+.galeria td:hover {
+    transform: translateY(-4px);
+}
+
+/* Sobrescreve a largura inline de 100px para dar mais destaque mantendo proporção */
+.galeria img {
+    width: 150px !important;
+    height: 150px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid var(--cor-azul-claro);
+    margin-bottom: 12px;
+    transition: box-shadow 0.25s ease;
+}
+
+.galeria td:hover img {
+    box-shadow: 0 6px 14px rgba(43, 140, 190, 0.2);
+}
+
+.galeria figcaption {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cor-preto);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Tabela Comparativa (Sobrescrevendo o atributo border="3" do HTML)
+   ========================================================================== */
+body > table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    background-color: var(--cor-superficie);
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    margin: 24px 0 36px 0;
+}
+
+body > table th,
+body > table td {
+    border: none;
+    border-bottom: 1px solid var(--cor-azul-claro);
+    padding: 16px 20px;
+    text-align: left;
+}
+
+body > table th {
+    background-color: var(--cor-azul-escuro);
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+body > table tr:nth-child(even) {
+    background-color: #f8fbfd;
+}
+
+body > table tr:hover {
+    background-color: var(--cor-azul-claro);
+    transition: background-color 0.2s ease;
+}
+
+body > table td:last-child {
+    font-weight: 700;
+    color: var(--cor-azul-escuro);
+}
+
+/* ==========================================================================
+   Formulário de Cadastro (Fieldset & Inputs)
+   ========================================================================== */
+fieldset {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-azul-claro);
+    border-top: 4px solid var(--cor-azul-medio);
+    border-radius: var(--raio-borda);
+    padding: 32px;
+    max-width: 540px;
+    margin: 0 auto 32px auto;
+    box-shadow: var(--sombra-suave);
+}
+
+legend {
+    background-color: var(--cor-azul-escuro);
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+fieldset p {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+fieldset p:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--cor-preto);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    text-transform: capitalize;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--cor-preto);
+    background-color: #fafdff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--cor-azul-medio);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(43, 140, 190, 0.18);
+}
+
+/* ==========================================================================
+   Botão de Ação (Link do WhatsApp)
+   ========================================================================== */
+a[href*="whatsapp"] {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--cor-azul-medio), var(--cor-azul-escuro));
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(8, 64, 129, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a[href*="whatsapp"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(8, 64, 129, 0.35);
+    background: linear-gradient(135deg, #3498db, var(--cor-azul-escuro));
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+body > p:last-of-type {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: var(--cor-preto);
+}
+
+body > p:last-of-type small {
+    color: var(--cor-azul-escuro);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Responsividade (Tablets e Celulares)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    /* Empilha os itens da galeria em telas menores */
+    .galeria table,
+    .galeria tbody,
+    .galeria tr,
+    .galeria td {
+        display: block;
+        width: 100%;
+    }
+
+    .galeria td {
+        border-bottom: 1px solid var(--cor-azul-claro);
+        padding: 20px 10px;
+    }
+
+    .galeria td:last-child {
+        border-bottom: none;
+    }
+
+    /* Ajuste na tabela comparativa para telas estreitas */
+    body > table th,
+    body > table td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+
+    fieldset {
+        padding: 24px 18px;
+    }
+
+    a[href*="whatsapp"] {
+        width: 100%;
+        text-align: center;
+        padding: 14px 20px;
+    }
+}
